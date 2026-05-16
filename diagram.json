@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Sahasakorn",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp",         "top": 0,    "left": 0,    "attrs": {} },
+    { "type": "wokwi-dht22",             "id": "dht1",        "top": -200, "left": 200,  "attrs": {} },
+    { "type": "wokwi-hc-sr04",           "id": "ultrasonic1", "top": -200, "left": -250, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3",   "dht1:VCC", "red",   [ "h-20", "v-180", "h200" ] ],
+    [ "esp:4",     "dht1:SDA", "green", [ "h30",  "v-80",  "h140" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h-30", "v-160", "h220" ] ],
+
+    [ "esp:VIN",   "ultrasonic1:VCC",  "red",    [ "h20",  "v-180", "h-210" ] ],
+    [ "esp:5",     "ultrasonic1:TRIG", "orange",  [ "h-20", "v-80",  "h-150" ] ],
+    [ "esp:18",    "ultrasonic1:ECHO", "yellow",  [ "h-30", "v-100", "h-170" ] ],
+    [ "esp:GND.2", "ultrasonic1:GND",  "black",   [ "h30",  "v-160", "h-230" ] ]
+  ],
+  "dependencies": {}
+}
